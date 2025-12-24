@@ -1,0 +1,1196 @@
+/* --- VARIABLES GLOBALES --- */
+:root {
+  --color-primary: #005ca4;
+  --color-primary-dark: #004a85;
+  --color-accent: #ffcc00;
+  --color-success: #10b981;
+  --color-danger: #dc3545;
+  --color-warning: #ffc107;
+
+  --bg-primary: #f8fafc;
+  --bg-card: #ffffff;
+  --border-color: #e2e8f0;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* --- RESET Y ESTILOS BASE --- */
+html {
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", -apple-system, sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-primary) !important;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- LAYOUT PRINCIPAL --- */
+.contenido-principal {
+  padding: 32px 40px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.titulo-principal-wrapper h1 {
+  color: var(--color-primary);
+  margin: 0 0 32px 0;
+  padding-bottom: 16px;
+  border-bottom: 3px solid var(--color-accent);
+  font-weight: 700;
+  font-size: 2rem;
+  display: inline-block;
+  letter-spacing: -0.02em;
+}
+
+.seccion-principal {
+  padding: 0;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+/* --- COMPONENTE DE FILTROS --- */
+.filtros-container {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px;
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.filtro-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+}
+
+.filtro-item label {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  width: 100%;
+}
+
+.filtro-select,
+.input-buscar {
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: #334155;
+  background-color: #fff;
+  transition: all 0.2s ease;
+}
+
+.filtro-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22%23495057%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M5.23%207.21a.75.75%200%20011.06.02L10%2010.94l3.71-3.71a.75.75%200%20111.06%201.06l-4.25%204.25a.75.75%200%2001-1.06%200L5.21%208.27a.75.75%200%2001.02-1.06z%22%20clip-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.filtro-select:focus,
+.input-buscar:focus {
+  border-color: var(--color-primary);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(0, 92, 164, 0.1);
+}
+
+.filtro-stats {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.stat-badge {
+  background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%);
+  color: #9a3412;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid #fdba74;
+  white-space: nowrap;
+}
+
+/* --- COMPONENTE DE TABLA --- */
+.tabla-wrapper {
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+.tabla_2 {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+  background-color: #fff;
+}
+
+.tabla_2 thead tr {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  color: var(--color-primary);
+}
+
+.tabla_2 th {
+  padding: 18px 20px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.tabla_2 td {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.tabla_2 tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.tabla_2 tbody tr:hover {
+  background-color: #f1f5f9;
+  transition: background-color 0.2s ease;
+}
+
+.tabla_2 tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Info de egresado en tabla */
+.egresado-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.egresado-nombre {
+  font-weight: 600;
+  color: var(--color-primary);
+  font-size: 0.95rem;
+}
+
+.egresado-doc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.empresa-nombre {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.vacante-titulo {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.vacante-ubicacion {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Badge de experiencia */
+.badge-exp {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-exp.suficiente {
+  background-color: #d1f4e0;
+  color: #0f5132;
+}
+
+.badge-exp.insuficiente {
+  background-color: #ffe5e5;
+  color: #842029;
+}
+
+.badge-exp.excede {
+  background-color: #cff4fc;
+  color: #055160;
+}
+
+/* Botones de acción en tabla */
+.acciones-tabla {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-tabla {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-ver-hv {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.btn-ver-hv:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.btn-ver-vacante {
+  background-color: #8b5cf6;
+  color: white;
+}
+
+.btn-ver-vacante:hover {
+  background-color: #7c3aed;
+  transform: translateY(-1px);
+}
+
+.btn-validar {
+  background-color: #10b981;
+  color: white;
+}
+
+.btn-validar:hover {
+  background-color: #059669;
+  transform: translateY(-1px);
+}
+
+/* --- COMPONENTES DE BOTÓN --- */
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1.5;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.button_blue {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-primary-dark) 100%
+  );
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 92, 164, 0.2);
+}
+
+.button_blue:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(0, 92, 164, 0.3);
+}
+
+.button_green {
+  background: linear-gradient(135deg, var(--color-success) 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+}
+
+.button_green:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.button_red {
+  background: linear-gradient(135deg, var(--color-danger) 0%, #bb2d3b 100%);
+  color: white;
+  box-shadow: 0 2px 6px rgba(220, 53, 69, 0.2);
+}
+
+.button_red:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+/* --- SISTEMA DE MODALES --- */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.2s ease;
+}
+
+.modal.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-contenido {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  width: 90%;
+  max-width: 700px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideDown 0.3s ease;
+}
+
+.modal-grande {
+  max-width: 1000px;
+}
+
+.modal-pequeno {
+  max-width: 500px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 28px;
+  border-bottom: 2px solid var(--color-accent);
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  border-radius: 12px 12px 0 0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  line-height: 1;
+  transition: all 0.2s ease;
+  border-radius: 50%;
+}
+
+.modal-close:hover {
+  color: var(--color-danger);
+  background-color: #fee;
+}
+
+.modal-body {
+  padding: 28px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-footer {
+  padding: 20px 28px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  background-color: #f8fafc;
+  border-radius: 0 0 12px 12px;
+}
+
+/* --- SECCIÓN DE INFORMACIÓN DEL MODAL --- */
+.info-candidato,
+.info-vacante {
+  background-color: #f8fafc;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  border-left: 4px solid var(--color-primary);
+}
+
+.info-candidato h3,
+.info-vacante h3 {
+  margin: 0 0 12px 0;
+  color: var(--color-primary);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.candidato-datos p,
+.vacante-datos p {
+  margin: 8px 0;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+/* --- CHECKLIST DEL MODAL DE VALIDACIÓN --- */
+.validacion-checklist {
+  background-color: #f8fafc;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  border-left: 4px solid var(--color-primary);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.validacion-checklist h3 {
+  grid-column: 1 / -1;
+  margin: 0 0 20px 0;
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+
+  width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 64px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.check-item:hover {
+  background-color: #f8fafc;
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.check-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--color-success);
+  margin: 0;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.check-item span {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+  font-weight: 500;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 20px;
+}
+
+/* --- ÁREA DE OBSERVACIONES --- */
+.observaciones-box {
+  margin-bottom: 24px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.observaciones-box label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  line-height: 1.4;
+  width: 100%;
+}
+
+.observaciones-box textarea {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  min-height: 120px;
+  background-color: #fff;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.observaciones-box textarea:focus {
+  border-color: var(--color-primary);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(0, 92, 164, 0.1);
+}
+
+/* --- COMPONENTES DE ALERTA --- */
+.alerta-success,
+.alerta-warning {
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.alerta-success {
+  background-color: #d1f4e0;
+  border-left: 4px solid var(--color-success);
+  color: #0f5132;
+}
+
+.alerta-warning {
+  background-color: #fff3cd;
+  border-left: 4px solid var(--color-warning);
+  color: #997404;
+}
+
+.alerta-success strong,
+.alerta-warning strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.alerta-success p,
+.alerta-warning p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   HOJA DE VIDA - ESTILOS FORZADOS Y MEJORADOS
+   ============================================ */
+
+/* Estilos forzados para asegurar borde azul en toda la HV */
+#contenidoHV > div > div:not(.estado-carga) {
+  border-left: 4px solid var(--color-primary) !important;
+  background-color: #f8fafc !important;
+  border-radius: 12px !important;
+  padding: 20px !important;
+  margin-bottom: 20px !important;
+}
+
+/* Secciones con scroll para Experiencia y Educación */
+#contenidoHV > div > div:contains("Experiencia"),
+#contenidoHV > div > div:contains("Educación"),
+#contenidoHV > div > div:contains("Formación"),
+#contenidoHV > div > div:contains("experiencia"),
+#contenidoHV > div > div:contains("educación"),
+#contenidoHV > div > div:contains("formación") {
+  max-height: 300px !important;
+  overflow-y: auto !important;
+  padding-right: 10px !important;
+}
+
+/* Scrollbar para secciones con scroll */
+#contenidoHV > div > div:contains("Experiencia")::-webkit-scrollbar,
+#contenidoHV > div > div:contains("Educación")::-webkit-scrollbar,
+#contenidoHV > div > div:contains("Formación")::-webkit-scrollbar,
+#contenidoHV > div > div:contains("experiencia")::-webkit-scrollbar,
+#contenidoHV > div > div:contains("educación")::-webkit-scrollbar,
+#contenidoHV > div > div:contains("formación")::-webkit-scrollbar {
+  width: 8px;
+}
+
+#contenidoHV > div > div:contains("Experiencia")::-webkit-scrollbar-track,
+#contenidoHV > div > div:contains("Educación")::-webkit-scrollbar-track,
+#contenidoHV > div > div:contains("Formación")::-webkit-scrollbar-track,
+#contenidoHV > div > div:contains("experiencia")::-webkit-scrollbar-track,
+#contenidoHV > div > div:contains("educación")::-webkit-scrollbar-track,
+#contenidoHV > div > div:contains("formación")::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+#contenidoHV > div > div:contains("Experiencia")::-webkit-scrollbar-thumb,
+#contenidoHV > div > div:contains("Educación")::-webkit-scrollbar-thumb,
+#contenidoHV > div > div:contains("Formación")::-webkit-scrollbar-thumb,
+#contenidoHV > div > div:contains("experiencia")::-webkit-scrollbar-thumb,
+#contenidoHV > div > div:contains("educación")::-webkit-scrollbar-thumb,
+#contenidoHV > div > div:contains("formación")::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 10px;
+}
+
+#contenidoHV > div > div:contains("Experiencia")::-webkit-scrollbar-thumb:hover,
+#contenidoHV > div > div:contains("Educación")::-webkit-scrollbar-thumb:hover,
+#contenidoHV > div > div:contains("Formación")::-webkit-scrollbar-thumb:hover,
+#contenidoHV > div > div:contains("experiencia")::-webkit-scrollbar-thumb:hover,
+#contenidoHV > div > div:contains("educación")::-webkit-scrollbar-thumb:hover,
+#contenidoHV > div > div:contains("formación")::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Contenedor principal de la HV */
+.cv-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-primary);
+}
+
+/* Títulos de sección dentro de la HV */
+.cv-section-title,
+.cv-container h3,
+.cv-container h4 {
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--color-accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Grid de información personal */
+.cv-header-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  background-color: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.cv-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cv-info-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.cv-info-value {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Perfil profesional */
+.cv-profile-text {
+  line-height: 1.6;
+  color: #475569;
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  text-align: justify;
+}
+
+/* Items individuales de experiencia/educación */
+.cv-experiencia-item,
+.cv-educacion-item {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.cv-experiencia-item:hover,
+.cv-educacion-item:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 2px 8px rgba(0, 92, 164, 0.1);
+  transform: translateX(4px);
+}
+
+.cv-experiencia-item:last-child,
+.cv-educacion-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Títulos dentro de cada item */
+.cv-item-titulo {
+  font-weight: 600;
+  color: var(--color-primary);
+  font-size: 1rem;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.cv-item-subtitulo {
+  font-weight: 500;
+  color: #475569;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.cv-item-fecha {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.cv-item-descripcion {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+/* ============================================
+   MEJORAS PARA MODAL DE VACANTE
+   ============================================ */
+
+/* Asegurar que todo el contenido de la vacante tenga el borde azul */
+#contenidoVacante > div,
+.vacante-detalle-container {
+  border-left: 4px solid var(--color-primary) !important;
+  background-color: #f8fafc !important;
+  border-radius: 12px !important;
+  padding: 24px !important;
+  margin-bottom: 0 !important;
+}
+
+/* Estructura de la información de vacante */
+.vacante-header {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.vacante-titulo-principal {
+  color: var(--color-primary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.vacante-empresa {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Grid de información de vacante */
+.vacante-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.vacante-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vacante-info-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.vacante-info-value {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Descripción de la vacante */
+.vacante-descripcion {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.vacante-descripcion h4 {
+  color: var(--color-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.vacante-descripcion-texto {
+  line-height: 1.6;
+  color: #475569;
+  font-size: 0.95rem;
+  white-space: pre-line;
+}
+
+/* Badges de salario y experiencia en vacante */
+.vacante-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+  color: #0c4a6e;
+  border: 1px solid #7dd3fc;
+}
+
+.vacante-badge.salario {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  color: #065f46;
+  border-color: #6ee7b7;
+}
+
+/* ============================================
+   MEJORAS GENERALES PARA MODALES
+   ============================================ */
+
+/* Aumentar altura máxima del modal grande */
+.modal-grande .modal-body {
+  max-height: calc(90vh - 160px);
+  overflow-y: auto;
+}
+
+/* Scrollbar para el body del modal */
+.modal-body::-webkit-scrollbar {
+  width: 10px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Estado de carga dentro de modales */
+.modal-body .estado-carga {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--text-secondary);
+}
+
+/* --- SPINNER DE CARGA --- */
+.spinner-load {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--color-primary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+/* --- ANIMACIONES --- */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* --- SISTEMA RESPONSIVE --- */
+@media (max-width: 1200px) {
+  .contenido-principal {
+    padding: 28px 32px;
+  }
+}
+
+@media (max-width: 992px) {
+  .contenido-principal {
+    padding: 24px 20px;
+  }
+
+  .filtros-container {
+    flex-direction: column;
+  }
+
+  .filtro-item {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .filtro-stats {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tabla_2 {
+    font-size: 0.9rem;
+  }
+
+  .acciones-tabla {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-tabla {
+    width: 100%;
+  }
+
+  .validacion-checklist {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cv-header-grid,
+  .vacante-info-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-contenido {
+    width: 95%;
+    max-height: 95vh;
+    margin: 20px;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 20px;
+  }
+
+  .modal-footer {
+    flex-direction: column;
+  }
+
+  .modal-footer button {
+    width: 100%;
+  }
+
+  .cv-section-title,
+  .cv-container h3,
+  .cv-container h4 {
+    font-size: 1rem;
+  }
+
+  .vacante-titulo-principal {
+    font-size: 1.2rem;
+  }
+
+  .vacante-empresa {
+    font-size: 1rem;
+  }
+
+  /* Ajuste de altura para scroll en móviles */
+  #contenidoHV > div > div:contains("Experiencia"),
+  #contenidoHV > div > div:contains("Educación"),
+  #contenidoHV > div > div:contains("Formación"),
+  #contenidoHV > div > div:contains("experiencia"),
+  #contenidoHV > div > div:contains("educación"),
+  #contenidoHV > div > div:contains("formación") {
+    max-height: 250px !important;
+  }
+
+  /* Tabla responsive */
+  .tabla_2 {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .tabla_2 thead {
+    display: none;
+  }
+
+  .tabla_2 tbody,
+  .tabla_2 tr,
+  .tabla_2 td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabla_2 tr {
+    margin-bottom: 20px;
+    padding: 16px;
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+  }
+
+  .tabla_2 td {
+    border: none;
+    text-align: left;
+    padding: 12px 0;
+  }
+
+  .tabla_2 td:before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--color-primary);
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+  }
+
+  .tabla_2 td:first-child:before {
+    display: none;
+  }
+
+  .acciones-tabla {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contenido-principal {
+    padding: 16px;
+  }
+
+  .titulo-principal-wrapper h1 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+  }
+
+  .seccion-principal {
+    margin-bottom: 32px;
+  }
+
+  .filtros-container {
+    padding: 16px;
+  }
+
+  .info-candidato,
+  .info-vacante,
+  .validacion-checklist {
+    padding: 16px;
+  }
+
+  .check-item {
+    padding: 14px;
+    min-height: 60px;
+  }
+
+  #contenidoHV > div > div:not(.estado-carga) {
+    padding: 16px !important;
+  }
+
+  #contenidoVacante > div {
+    padding: 16px !important;
+  }
+
+  #contenidoHV > div > div:contains("Experiencia"),
+  #contenidoHV > div > div:contains("Educación"),
+  #contenidoHV > div > div:contains("Formación"),
+  #contenidoHV > div > div:contains("experiencia"),
+  #contenidoHV > div > div:contains("educación"),
+  #contenidoHV > div > div:contains("formación") {
+    max-height: 200px !important;
+  }
+
+  .cv-item-titulo {
+    font-size: 0.95rem;
+  }
+
+  .cv-item-subtitulo,
+  .cv-item-descripcion {
+    font-size: 0.85rem;
+  }
+}

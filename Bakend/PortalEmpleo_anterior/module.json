@@ -1,0 +1,11 @@
+{
+    "name": "Recursos",
+    "alias": "recursos",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Recursos\\Providers\\RouteServiceProvider"
+    ],
+    "files": []
+}

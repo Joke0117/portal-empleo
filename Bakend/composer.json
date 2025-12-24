@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/portalempleo",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\PortalEmpleo\\": "",
+            "Modules\\PortalEmpleo\\Database\\Factories\\": "database/factories/",
+            "Modules\\PortalEmpleo\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\PortalEmpleo\\Tests\\": "tests/"
+        }
+    }
+}

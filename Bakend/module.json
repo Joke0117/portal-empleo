@@ -1,0 +1,11 @@
+{
+    "name": "PortalEmpleo",
+    "alias": "portalempleo",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\PortalEmpleo\\Providers\\PortalEmpleoServiceProvider"
+    ],
+    "files": []
+}

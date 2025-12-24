@@ -1,0 +1,579 @@
+/* --- VARIABLES --- */
+:root {
+  --color-primary: #005ca4;
+  --color-primary-dark: #004a85;
+  --color-accent: #ffcc00;
+}
+
+html {
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto",
+    "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  color: #343a40;
+  background-color: #f8fafc !important;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.contenido-principal {
+  padding: 32px 40px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.titulo-principal-wrapper h1 {
+  color: var(--color-primary);
+  margin: 0 0 15px 0;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--color-accent);
+  font-weight: 700;
+  font-size: 1.8rem;
+  display: inline-block;
+  width: auto;
+}
+
+.seccion-filtros,
+.seccion-resultados {
+  padding: 0;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.seccion-filtros h2,
+.seccion-resultados h2 {
+  color: var(--color-primary);
+  margin: 0 0 24px 0;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--color-accent);
+  font-weight: 700;
+  font-size: 1.5rem;
+  width: 100%;
+  display: block;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 40px 0;
+}
+
+/* --- Estilos del Formulario de Filtros --- */
+#formFiltrosVacantes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 32px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #ffffff;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.grupo-filtro {
+  flex: 1 1 280px;
+  min-width: 280px;
+}
+
+.grupo-filtro h3 {
+  color: var(--color-primary);
+  margin: 0 0 16px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.grupo-filtro p {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.grupo-filtro label {
+  display: block;
+  font-weight: 500;
+  color: #495057;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.grupo-filtro input[type="text"],
+.grupo-filtro input[type="number"],
+.grupo-filtro input[type="date"],
+.grupo-filtro select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  line-height: 1.5;
+  min-height: 42px;
+  transition: all 0.2s ease;
+  background-color: #ffffff;
+}
+
+.grupo-filtro input[type="text"]:focus,
+.grupo-filtro input[type="number"]:focus,
+.grupo-filtro input[type="date"]:focus,
+.grupo-filtro select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 92, 164, 0.1);
+}
+
+/* Estilo para Checkboxes */
+.grupo-filtro p.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.grupo-filtro p.checkbox-group label {
+  order: 2;
+  margin-left: 0;
+  margin-bottom: 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.grupo-filtro p.checkbox-group input[type="checkbox"] {
+  order: 1;
+  width: 18px;
+  height: 18px;
+  min-height: unset;
+  flex-grow: 0;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+}
+
+.form-button-group {
+  flex: 1 1 100%;
+  text-align: right;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+/* --- Estilos de Botones --- */
+button {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1.5;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.button_blue {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-primary-dark) 100%
+  );
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 92, 164, 0.2);
+}
+
+.button_blue:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(0, 92, 164, 0.3);
+}
+
+.button_red {
+  background: linear-gradient(135deg, #dc3545 0%, #bb2d3b 100%);
+  color: white;
+  box-shadow: 0 2px 6px rgba(220, 53, 69, 0.2);
+}
+
+.button_red:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+/* --- Estilos de Resultados (Cards) --- */
+#lista_vacantes {
+  margin-top: 20px;
+}
+
+#mensaje_cargando,
+#mensaje_vacio {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6c757d;
+  font-style: italic;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px dashed #cbd5e1;
+}
+
+.vacante-card {
+  border: 1px solid #e2e8f0;
+  padding: 24px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.vacante-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-color: var(--color-primary);
+}
+
+.vacante-card h3 {
+  margin: 0 0 8px 0;
+  color: var(--color-primary);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.vacante-card .info-empresa,
+.vacante-card .info-salario {
+  font-size: 0.95rem;
+  color: #6c757d;
+  margin-bottom: 6px;
+}
+
+.vacante-card .info-salario {
+  font-weight: 600;
+  color: #198754;
+}
+
+.vacante-card .info-detalles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.vacante-card .info-detalles span {
+  font-size: 0.85rem;
+  background-color: #f1f5f9;
+  color: #475569;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  border: 1px solid #e2e8f0;
+}
+
+.vacante-card .btn-postular {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+
+.paginacion {
+  margin-top: 32px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.paginacion button,
+.paginacion a {
+  padding: 8px 16px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: var(--color-primary);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.paginacion button:hover,
+.paginacion a:hover {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.paginacion button.active,
+.paginacion a.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+/* Media Queries (Ajuste Responsivo) */
+@media (max-width: 992px) {
+  .contenido-principal {
+    padding: 24px 20px;
+  }
+
+  #formFiltrosVacantes {
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .grupo-filtro {
+    min-width: 100%;
+    flex-basis: 100%;
+  }
+
+  .form-button-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-button-group button {
+    width: 100%;
+  }
+
+  .vacante-card {
+    padding: 20px;
+  }
+
+  .vacante-card .btn-postular {
+    position: static;
+    margin-top: 16px;
+    display: block;
+    text-align: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .contenido-principal {
+    padding: 16px;
+  }
+
+  #formFiltrosVacantes {
+    padding: 20px;
+  }
+
+  .vacante-card h3 {
+    font-size: 1.15rem;
+  }
+}
+
+/* --- VARIABLES --- */
+:root {
+  --color-primary: #005ca4;
+  --color-primary-dark: #004a85;
+  --color-accent: #ffcc00;
+
+  /* Estados de Postulación */
+  --color-aplicada: #3b82f6; /* Azul */
+  --color-preseleccionada: #f59e0b; /* Naranja */
+  --color-remitida: #8b5cf6; /* Púrpura */
+  --color-citada: #ec4899; /* Rosa */
+  --color-contratada: #10b981; /* Verde éxito */
+  --color-descartada: #ef4444; /* Rojo */
+  --color-retirada: #6b7280; /* Gris */
+}
+
+/* --- VARIABLES --- */
+:root {
+  --color-primary: #005ca4;
+  --color-primary-dark: #004a85;
+  --color-accent: #ffcc00;
+
+  /* Estados de Postulación */
+  --color-aplicada: #3b82f6; /* Azul */
+  --color-preseleccionada: #f59e0b; /* Naranja */
+  --color-remitida: #8b5cf6; /* Púrpura */
+  --color-citada: #ec4899; /* Rosa */
+  --color-contratada: #10b981; /* Verde éxito */
+  --color-descartada: #ef4444; /* Rojo */
+  --color-retirada: #6b7280; /* Gris */
+}
+
+/* ... (mantén el resto del CSS base) ... */
+
+/* ==============================================
+   ESTILOS PARA VACANTES POSTULADAS POR ESTADO
+   ============================================== */
+
+/* --- BASE: Todas las vacantes postuladas --- */
+.vacante-card.vacante-postulada {
+  position: relative;
+  border-width: 2px;
+  border-style: solid;
+}
+
+.vacante-card.vacante-postulada:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* --- ESTADO 1: APLICADA (Azul) --- */
+.vacante-card.estado-aplicada {
+  border-color: var(--color-aplicada);
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+}
+
+.badge-postulado.estado-aplicada {
+  background: var(--color-aplicada);
+}
+
+/* --- ESTADO 2: PRESELECCIONADA (Naranja) --- */
+.vacante-card.estado-preseleccionada {
+  border-color: var(--color-preseleccionada);
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+}
+
+.badge-postulado.estado-preseleccionada {
+  background: var(--color-preseleccionada);
+}
+
+/* --- ESTADO 3: REMITIDA (Púrpura) --- */
+.vacante-card.estado-remitida {
+  border-color: var(--color-remitida);
+  background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+}
+
+.badge-postulado.estado-remitida {
+  background: var(--color-remitida);
+}
+
+/* --- ESTADO 4: CITADA (Rosa) --- */
+.vacante-card.estado-citada {
+  border-color: var(--color-citada);
+  background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+}
+
+.badge-postulado.estado-citada {
+  background: var(--color-citada);
+}
+
+/* --- ESTADO 5: CONTRATADA (Verde éxito) --- */
+.vacante-card.estado-contratada {
+  border-color: var(--color-contratada);
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+}
+
+.badge-postulado.estado-contratada {
+  background: var(--color-contratada);
+}
+
+/* --- ESTADO 6: DESCARTADA (Rojo) --- */
+.vacante-card.estado-descartada {
+  border-color: var(--color-descartada);
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  opacity: 0.85;
+}
+
+.badge-postulado.estado-descartada {
+  background: var(--color-descartada);
+}
+
+/* --- ESTADO 7: RETIRADA (Gris) --- */
+.vacante-card.estado-retirada {
+  border-color: var(--color-retirada);
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  opacity: 0.85;
+}
+
+.badge-postulado.estado-retirada {
+  background: var(--color-retirada);
+  top: 70px;
+  right: 24px;
+}
+
+/* --- Badge común para todos los estados --- */
+.badge-postulado {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  text-transform: capitalize;
+}
+
+.badge-postulado i {
+  font-size: 1rem;
+}
+
+/* --- Botones --- */
+.button_disabled {
+  display: none;
+  background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+  color: white;
+  cursor: not-allowed;
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+.button_disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.button_green {
+  background: linear-gradient(135deg, var(--color-contratada) 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+}
+
+.btn-postular-again {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  min-width: 180px;
+}
+
+.button_green:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+  .badge-postulado {
+    position: static;
+    display: inline-flex;
+    margin-bottom: 12px;
+  }
+
+  .vacante-card .btn-postular {
+    position: static;
+    margin-top: 16px;
+    display: block;
+    text-align: center;
+    width: 100%;
+  }
+}

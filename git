@@ -1,0 +1,5 @@
+      PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
+     1095    1094    1095       7636  pty0     1052254 08:28:43 /usr/bin/bash
+     1117       1    1117      16408  cons0    1052254 08:31:01 /usr/bin/bash
+     1094       1    1094       3808  ?        1052254 08:28:43 /usr/bin/mintty
+     1221    1117    1221       6396  cons0    1052254 08:31:19 /usr/bin/PS

@@ -1,0 +1,31 @@
+{
+    "name": "nwidart/recursos",
+    "type": "module",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Recursos\\": "",
+            "Modules\\Recursos\\Database\\Factories\\": "database/factories/",
+            "Modules\\Recursos\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Recursos\\Tests\\": "tests/"
+        }
+    }
+}

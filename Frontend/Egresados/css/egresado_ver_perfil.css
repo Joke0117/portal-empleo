@@ -1,0 +1,482 @@
+/* --- VARIABLES --- */
+:root {
+    --color-primary: #005CA4;
+    --color-primary-dark: #004a85;
+    --color-accent: #FFCC00;
+}
+
+html {
+    box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: inherit;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: #343a40;
+    background-color: #f8fafc !important;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.contenido-principal-perfil {
+    padding: 32px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* --- HEADER DEL PERFIL --- */
+.perfil-header {
+    text-align: center;
+    padding: 32px 24px;
+    margin-bottom: 32px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.perfil-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+    right: 20%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    border-radius: 4px 4px 0 0;
+}
+
+.perfil-header h1 {
+    color: var(--color-primary);
+    margin: 0 0 8px 0;
+    font-weight: 700;
+    font-size: 2.2rem;
+    letter-spacing: -0.5px;
+}
+
+.perfil-header p {
+    font-size: 1.05rem;
+    color: #6c757d;
+    margin: 0 auto;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* --- BOTONES FLOTANTES --- */
+#btn_buscar_vacante,
+#btn_descargar,
+#btn_editar_perfil {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    border: none;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: fixed;
+    bottom: 24px;
+    box-shadow: 0 6px 20px rgba(0, 92, 164, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+}
+
+#btn_buscar_vacante:hover,
+#btn_descargar:hover,
+#btn_editar_perfil:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 28px rgba(0, 92, 164, 0.4);
+}
+
+#btn_buscar_vacante:active,
+#btn_descargar:active,
+#btn_editar_perfil:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Posiciones específicas */
+#btn_editar_perfil {
+    right: 40px;
+}
+
+#btn_descargar {
+    right: 110px;
+}
+
+#btn_buscar_vacante {
+    right: 180px;
+}
+
+/* Íconos SVG */
+#btn_buscar_vacante svg,
+#btn_descargar svg,
+#btn_editar_perfil svg {
+    width: 26px;
+    height: 26px;
+    fill: white;
+}
+
+/* Tooltips mejorados */
+#btn_buscar_vacante::after,
+#btn_descargar::after,
+#btn_editar_perfil::after {
+    content: attr(aria-label);
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #1e293b;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 1001;
+}
+
+#btn_buscar_vacante::after {
+    content: "Buscar Vacante";
+}
+
+#btn_descargar::after {
+    content: "Descargar CV";
+}
+
+#btn_editar_perfil::after {
+    content: "Editar Perfil";
+}
+
+#btn_buscar_vacante:hover::after,
+#btn_descargar:hover::after,
+#btn_editar_perfil:hover::after {
+    opacity: 1;
+}
+
+/* --- SECCIONES DEL PERFIL --- */
+.perfil-seccion {
+    margin-bottom: 32px;
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.perfil-seccion h2 {
+    color: var(--color-primary);
+    margin: 0 0 20px 0;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--color-accent);
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: -0.3px;
+}
+
+.perfil-seccion>p {
+    font-size: 0.98rem;
+    color: #495057;
+    white-space: pre-wrap;
+    line-height: 1.7;
+}
+
+/* --- RESUMEN GENERAL --- */
+.perfil-resumen-general {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e8f4f8 100%);
+    padding: 28px 24px;
+    border: 1px solid #cbd5e1;
+}
+
+.resumen-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.resumen-item strong {
+    font-size: 0.85rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.resumen-item span {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* --- LISTA DE EXPERIENCIA Y FORMACIÓN CON SCROLL --- */
+#lista_experiencia,
+#lista_formacion {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+/* Scrollbar personalizado para Chrome, Edge, Safari */
+#lista_experiencia::-webkit-scrollbar,
+#lista_formacion::-webkit-scrollbar {
+    width: 8px;
+}
+
+#lista_experiencia::-webkit-scrollbar-track,
+#lista_formacion::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+#lista_experiencia::-webkit-scrollbar-thumb,
+#lista_formacion::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
+
+#lista_experiencia::-webkit-scrollbar-thumb:hover,
+#lista_formacion::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--color-primary-dark) 0%, #003366 100%);
+}
+
+/* Firefox */
+#lista_experiencia,
+#lista_formacion {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) #f1f5f9;
+}
+
+/* --- ITEMS DE PERFIL (EXPERIENCIA Y FORMACIÓN) --- */
+.perfil-item {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid var(--color-primary);
+    transition: all 0.2s ease;
+}
+
+.perfil-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-left-color: var(--color-accent);
+}
+
+.perfil-item:last-child {
+    margin-bottom: 0;
+}
+
+.perfil-item h3 {
+    margin: 0 0 3px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    line-height: 1.3;
+}
+
+.perfil-item .item-subtitulo {
+    display: block;
+    font-size: 0.87rem;
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 5px;
+}
+
+.perfil-item .item-fecha {
+    display: inline-block;
+    font-size: 0.78rem;
+    color: #6c757d;
+    margin-bottom: 6px;
+    font-style: italic;
+    padding: 2px 7px;
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.perfil-item .item-descripcion {
+    font-size: 0.85rem;
+    color: #495057;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+/* --- DATOS PERSONALES GRID --- */
+.perfil-datos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px 24px;
+    font-size: 0.95rem;
+}
+
+.perfil-datos-grid div {
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+}
+
+.perfil-datos-grid div:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.perfil-datos-grid strong {
+    color: var(--color-primary);
+    margin-right: 8px;
+    font-weight: 600;
+}
+
+.perfil-datos-grid span {
+    color: #495057;
+    font-weight: 500;
+}
+
+/* --- BOTONES GENERALES --- */
+button {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1.5;
+}
+
+button:not(:disabled):active {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .contenido-principal-perfil {
+        padding: 20px 16px;
+    }
+
+    .perfil-header {
+        padding: 24px 20px;
+    }
+
+    .perfil-header h1 {
+        font-size: 1.75rem;
+    }
+
+    .perfil-header p {
+        font-size: 0.95rem;
+    }
+
+    .perfil-seccion {
+        padding: 20px;
+    }
+
+    .perfil-seccion h2 {
+        font-size: 1.25rem;
+    }
+
+    .perfil-datos-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .perfil-resumen-general {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 20px;
+    }
+
+    /* Reducir altura máxima en móvil */
+    #lista_experiencia,
+    #lista_formacion {
+        max-height: 350px;
+    }
+
+    /* Botones flotantes en móvil */
+    #btn_buscar_vacante,
+    #btn_descargar,
+    #btn_editar_perfil {
+        width: 50px;
+        height: 50px;
+    }
+
+    #btn_buscar_vacante svg,
+    #btn_descargar svg,
+    #btn_editar_perfil svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    #btn_editar_perfil {
+        right: 16px;
+    }
+
+    #btn_descargar {
+        right: 76px;
+    }
+
+    #btn_buscar_vacante {
+        right: 136px;
+    }
+
+    .perfil-item {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 576px) {
+    .contenido-principal-perfil {
+        padding: 16px;
+    }
+
+    .perfil-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .resumen-item span {
+        font-size: 1.1rem;
+    }
+
+    /* Altura máxima más pequeña en móviles pequeños */
+    #lista_experiencia,
+    #lista_formacion {
+        max-height: 300px;
+    }
+
+    /* Apilar botones verticalmente en pantallas muy pequeñas */
+    #btn_buscar_vacante,
+    #btn_descargar,
+    #btn_editar_perfil {
+        right: 16px;
+    }
+
+    #btn_descargar {
+        bottom: 90px;
+    }
+
+    #btn_buscar_vacante {
+        bottom: 156px;
+    }
+}
